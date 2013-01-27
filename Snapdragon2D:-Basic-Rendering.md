@@ -60,6 +60,7 @@ Now let's add one of the advanced geometries from the `bg.x2d.geo` package (2DX-
 		hex.draw(g);
 
 And the final product should look like:
+![screenshot](http://dl.dropbox.com/u/34206572/Misc/snapshot1.png)
 
 You can use the same Graphics2D object to draw images loaded via the `ImageLoader` class (or any other method of loading Images).  Consult the JavaSE [documentation](http://docs.oracle.com/javase/6/docs/api/) for more information on using Graphics2D (java.awt package).
 
