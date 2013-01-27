@@ -23,3 +23,24 @@ Next we will create the Display object and obtain a RenderControl object from it
 		// you will need to import com.snap2d.gl.Display.Type for this to work
 		Display disp = new Display(800, 600, Type.WINDOWED);
 		RenderControl rc = disp.getRenderControl(2);
+
+For brevity, we will create our Renderable object as an anonymous inner class.  Remember, however, that Renderable is an interface and thus the same code can be written in a separate compilation file or inner class.  Also remember that this code is still in the main method:
+
+		Renderable obj = new Renderable() {
+
+			@Override
+			public void render(Graphics2D g, float interpolation) {
+				
+			}
+
+			@Override
+			public void update(long nanoTimeNow, long nanosSinceLastUpdate) {
+				
+			}
+
+			@Override
+			public void onResize(Dimension oldSize, Dimension newSize) {
+				
+			}
+			
+		};
