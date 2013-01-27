@@ -61,5 +61,3 @@ Now let's add one of the advanced geometries from the `bg.x2d.geo` package (2DX-
 You can use the same Graphics2D object to draw images loaded via the `ImageLoader` class (or any other method of loading Images).  Consult the JavaSE [documentation](http://docs.oracle.com/javase/6/docs/api/) for more information on using Graphics2D (java.awt package).
 
 This concludes the basic rendering tutorial.  You should now be able set-up the core components of Snapdragon2D Graphics to render objects on screen.  We will use these same components a lot more in later tutorials.
-
-**Did you like this tutorial?  Please leave a comment for feedback!**
