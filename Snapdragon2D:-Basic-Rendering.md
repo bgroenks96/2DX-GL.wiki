@@ -51,3 +51,15 @@ We won't worry about the `update` and `onResize` methods right now.  Instead let
 		g.drawString("Hello Snapdragon2D!", 50, 50);
 		g.setColor(Color.RED);
 		g.fillOval(100, 100, 100, 100);
+
+The interpolation parameter is also supplied by the rendering engine.  This is a fraction determined by how much time has passed since the last render.  You can interpolate the new position using this fraction and help prevent skipping in an object's movement.  However, since we are only drawing static graphics right now, we can ignore this parameter.
+
+Now let's add one of the advanced geometries from the `bg.x2d.geo` package (2DX-GL):
+
+		Hexagon2D hex = new Hexagon2D(300, 100, 100, Color.BLUE, true);
+		hex.draw(g);
+You can use the same Graphics2D object to draw images loaded via the `ImageLoader` class (or any other method of loading Images).  Consult the JavaSE [documentation](http://docs.oracle.com/javase/6/docs/api/) for more information on using Graphics2D (java.awt package).
+
+This concludes the basic rendering tutorial.  You should now be able set-up the core components of Snapdragon2D Graphics to render objects on screen.  We will use these same components a lot more in later tutorials.
+
+**Did you like this tutorial?  Please leave a comment for feedback!**
