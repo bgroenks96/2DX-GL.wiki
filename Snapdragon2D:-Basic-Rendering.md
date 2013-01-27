@@ -10,9 +10,9 @@ Snapdragon2D aims to facilitate game development by making dedicated rendering o
 
 So where do we start?  We'll make a class called DrawStuff with a main method to run the program:
 
-    public class DrawStuff {
+public class DrawStuff {
 	
 	public static void main(String[] args) {
 		
-        }
-    }
+	}
+}
