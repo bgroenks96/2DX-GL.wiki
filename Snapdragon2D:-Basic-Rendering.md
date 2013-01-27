@@ -47,7 +47,7 @@ For brevity, we will create our Renderable object as an anonymous inner class.  
 
 We won't worry about the `update` and `onResize` methods right now.  Instead let's focus on using Java's Graphics2D (in context, that's the Graphics object created by RenderControl's buffer image) to draw some simple geometry and text:
 
-			g.setColor(Color.BLACK);
-			g.drawString("Hello Snapdragon2D!", 50, 50);
-			g.setColor(Color.RED);
-			g.fillOval(100, 100, 100, 100);
+		g.setColor(Color.BLACK);
+		g.drawString("Hello Snapdragon2D!", 50, 50);
+		g.setColor(Color.RED);
+		g.fillOval(100, 100, 100, 100);
