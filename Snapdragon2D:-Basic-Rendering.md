@@ -13,6 +13,13 @@ So where do we start?  We'll make a class called DrawStuff with a main method to
     public class DrawStuff {
 	
 	    public static void main(String[] args) {
-		// put program stuff here
+		    // put program stuff here
 	    }
     }
+
+Next we will create the Display object and obtain a RenderControl object from it:
+
+    		// create the Display; note that Type is an inner-type of Display
+		// you will need to import com.snap2d.gl.Display.Type for this to work
+		Display disp = new Display(800, 600, Type.WINDOWED);
+		RenderControl rc = disp.getRenderControl(2);
