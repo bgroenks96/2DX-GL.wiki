@@ -1,4 +1,4 @@
-_The full source for this tutorial can be found in the project source repository: _
+_The full source for this tutorial can be found in the project source repository:_ 
 _demos/com/snap2d/demo/render/_
 
 Snapdragon2D aims to facilitate game development by making dedicated rendering of graphics/sprites/etc easy and quick to implement.  Before we start writing code, let's get a brief overview of the APIs we will be using in this demo:
