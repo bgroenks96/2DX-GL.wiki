@@ -12,7 +12,7 @@ So where do we start?  We'll make a class called DrawStuff with a main method to
 
     public class DrawStuff {
 	
-	public static void main(String[] args) {
-		
-	}
+	    public static void main(String[] args) {
+		// put program stuff here
+	    }
     }
