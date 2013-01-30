@@ -1,4 +1,4 @@
-_The source for this demo can be found in the snapdragon respository: com/snap2d/demo/pong/_
+_The source for this demo can be found in the demos respository: com/snap2d/demo/pong/_
 
 This demo shows a working, simple implementation of Pong built on Snapdragon2D.  It uses a lot of the various aspects of the APIs, so it should make a great reference for learning how to work with the engine.
 
