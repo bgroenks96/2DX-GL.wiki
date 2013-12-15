@@ -10,12 +10,20 @@ The ScriptProgram class is the main control for loading SnapScript code for use 
 
 `
 ScriptSource src = new ScriptSource("...insert source code here...");
+
 ScriptProgram prog = new ScriptProgram(true, src);
+
 boolean success = prog.compile();
+
 if(success) {
+
     prog.initRuntime(false);
+
 } else {
+
     System.err.println("Compilation failed");
+
     prog.getLastCompileError().printStackTrace();
+
 }
 `
