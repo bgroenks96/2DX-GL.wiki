@@ -9,6 +9,7 @@ It's important to note the heavy reliance SnapScript has on your Java code.  The
 The ScriptProgram class is the main control for loading SnapScript code for use by your Java program.  Each source file (although there doesn't necessarily have to be a file) must be loaded into a ScriptSource object and passed to the ScriptProgram constructor.  The `compile` method must then be called to compile the source code into bytecode that the ScriptEngine will execute.  The engine then must be initialized by calling `initRuntime`.
 
 Let's use the following SnapScript code:
+
     void MyFunction(int n) {
         println("You passed '&n'"); // println is a linked Java function from ScriptUtils.
                                     // you can use the & character to reference variables from within
@@ -16,6 +17,7 @@ Let's use the following SnapScript code:
     }
 
 Now the Java code to setup the program:
+
     ScriptSource src = new ScriptSource("...insert source code here...");
     ScriptProgram prog = new ScriptProgram(true, src);
     boolean success = prog.compile();
