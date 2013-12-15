@@ -11,7 +11,7 @@ The ScriptProgram class is the main control for loading SnapScript code for use 
 Let's use the following SnapScript code:
 
     void MyFunction(int n) {
-        println("You passed '&n'"); // println is a linked Java function from ScriptUtils.
+        println("Your number is '&n'"); // println is a linked Java function from ScriptUtils.
                                     // you can use the & character to reference variables from within
                                     // a string literal.
     }
@@ -30,4 +30,10 @@ Now the Java code to setup the program:
 
 You run SnapScript code by invoking a specific function.  To do this, you must first obtain the Function object from your ScriptPrgoram.
 
-    Function f = prog.findFunction("MyFunction", Integer.class) // MyFunction has 1 int parameter
+`Function f = prog.findFunction("MyFunction", Integer.class) // MyFunction has 1 int parameter`
+
+Then you can call the function with the invoke method:
+
+`prog.invoke(f, 1024)`
+
+The output should read `Your number is 1024`
