@@ -30,4 +30,4 @@ A definitive statement involves the assignment or definition of a variable or co
 
 Arguments are listed in SnapScript using commas `,` to separate them:
 
-    _Function_(_arg0_, _arg1_, _argN_, ...)
+    Function(arg0, arg1, argN...);
