@@ -1,4 +1,4 @@
-SnapScript is a runtime-compiled scripting language built for the Snapdragon2D game library and meant to allow for quick, streamlined programming of game logic.  The source code is compiled into a middle-level bytecode instruction set that's loaded in memory and available for execution on demand.
+SnapScript is a runtime-compiled scripting language built for the Snapdragon2D game library and meant to allow for quick, streamlined programming of game logic.  The source code is compiled into a middle-level bytecode instruction set that's loaded into memory and available for execution on demand.
 
 The contents of this page deal primarily with code from the **com.snap2d.script** API package.
 
