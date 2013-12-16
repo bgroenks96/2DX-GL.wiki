@@ -1,3 +1,5 @@
+**_This specifications page is a work in progress!_**
+
 ## Section I - Data Types
 ### 1.1) Type Overview
 
