@@ -3,7 +3,7 @@
 
 _int_ - 32-bit signed integer value; corresponds directly to Java's int data type.
 
-_float_ - 32 or 64-bit signed floating point value; see section 2.2 for further specifications.
+_float_ - 32 or 64-bit signed floating point value; see section 1.2 for further specifications.
 
 _bool_ - boolean data type, value must evaluate to true or false; corresponds directly to Java's boolean 
 data type.  According to the Java specification, a boolean type "represents one bit of information, but its "size" isn't something that's precisely defined."
