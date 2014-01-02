@@ -148,11 +148,11 @@ The third argument (for-operation) can be specified by any of the following:
 String types can be defined through use of string literals - string expressions denoted by quotation marks `"`:
 
     string str = "Example string";
-Variables of any type (int, float, bool, string) can be referenced from within a string literal using the `&` operator.  The execution engine will replace the reference with the value of the variable in its representative string form:
+Variables of any type (int, float, bool, string) can be referenced from within a string literal using the pipe `|` operator.  The execution engine will replace the reference with the value of the variable in its representative string form:
 
     int my_int = 12;
-    string str = "My int is &my_int";
-    // at runtime, this will print "My int is 2"
+    string str = "My int is |my_int|";
+    // at runtime, this will print "My int is 12"
 ## Section III - Functions
 
 ### 3.1) Function Declaration
