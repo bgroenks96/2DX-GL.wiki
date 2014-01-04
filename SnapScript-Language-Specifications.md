@@ -143,6 +143,18 @@ The third argument (for-operation) can be specified by any of the following:
     <var> -- // decrement by 1
     <var> += <exp> // increment by result of evaluated expression
     <var> -= <exp> // decrement by result of evaluated expression
+
+You can use the `break` and `continue` statements to control the flow of a loop.  `break` will stop execution of the loop and resume execution after the end of its block, and `continue` will skip the remainder of the loop's block execution and advance on to the next iteration of the loop:
+
+    for(int i=0; i < 10; i++) {
+        if(i == 2)
+            continue; // if and only if i is equal to 2, the condition will be re-checked,
+                      // i will be incremented, and execution will proceed from the start of the loop
+        else if(i > some_var)
+            break;    // if and only if i is greater than 'some_var' (assume that's a variable
+                      // somewhere earlier in the function), loop execution will terminate here
+    }
+
 ### 2.8) String Literals
 
 String types can be defined through use of string literals - string expressions denoted by quotation marks `"`:
