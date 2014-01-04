@@ -11,8 +11,11 @@ The ScriptProgram class is the main control for loading SnapScript code for use 
 Let's use the following SnapScript code:
 
     void MyFunction(int n) {
-        println("Your number is '&n'"); // println is a linked Java function from ScriptUtils.
-                                        // you can use the & character to reference variables from within a string literal.
+        println("Your number is '|n|'"); /* println is a linked Java function from ScriptUtils.
+                                          * you can wrap a variable name in a string with the pipe '|'
+                                          * character to reference it from within the string literal.
+                                          */
+                                         
     }
 
 Now the Java code to setup the program:
