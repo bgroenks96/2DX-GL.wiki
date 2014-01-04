@@ -213,10 +213,10 @@ In parameter declarations, repeating type declarations may be omitted as long as
 
     void MyInts(int n0, n1, n2) {}
     void MyFloats(float f0, f1, f2) {}
-    void MyNumbers(int n0, n1, float f1, f2, int other) {}
+    void MyNumbers(int n0, n1, float f1, f2, bool other) {}
 ### 4.2)  Variable Types
 
-Variables in SnapScript are statically typed and MUST be declared with a type.  The type may be any one of the four defined in Section 1.1.
+Variables in SnapScript are statically typed and thus MUST include a type in their declaration.  The type may be any one of the four defined in Section 1.1.
 
 The right hand side of the variable assignment must evaluate to match the variable's type or be of a similar, compatible type (e.g. an int is compatible for a float variable):
 
