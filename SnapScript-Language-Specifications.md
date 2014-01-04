@@ -93,6 +93,17 @@ Variable or construct definitions are made using the assignment operator `=`
 
     int n = 2;
     for(n=1;n<10;n++){}
+Constant fields (section 4.3) are declared using the `const` keyword and assignment operator:
+
+    const int MyConstant = 1;
+Multiple constants can be declared by using block syntax:
+
+    const {
+        int Samples = 8;
+        float Gamma = 1.1;
+        bool VerticalSync = true;
+        string DeviceName = "GeForce GTX 560";
+    }
 ### 2.5) Mathematical Expression Syntax
 
 Mathematical expressions are valid for _int_ and _float_ types (see section 4.2).  They are evaluated according to standard order of operations and infix notation using the following operator definitions:
@@ -194,7 +205,21 @@ _Linked Method Constraints_
 
 A linked Java method may only return values or take arguments of supported SnapScript data types (i.e. int, float, double, boolean, String).  Float and Double values may both be used, but it should be noted that since the script engine uses double internally, passed float values will be casted from double and vice versa.
 
-### 3.3) Function Naming Conventions
+### 3.3) Function Scope
+
+Variable declared within a function have "scope" as to where they are valid to be used.  All variables in SnapScript declared in the main block of the function, as well as all declared constants, are valid for use anywhere in the subsequent function code.  Variable scope in SnapScript is quite simply localized to the block (and all inner blocks) the variable is declared in:
+
+    void Function() {
+        int n = 10;
+        if(true) {
+            int a = n; // valid - n is in scope within the function
+            if(a > 2)
+                println(a + n);  // both a and n are in scope
+        }
+        println(a); // error - a is not in scope outside of its conditional block
+    }
+
+### 3.4) Function Naming Conventions
 
 The following conventions are **optional** in terms of valid code compilation but are highly recommended.
 
@@ -226,7 +251,9 @@ In parameter declarations, repeating type declarations may be omitted as long as
     void MyInts(int n0, n1, n2) {}
     void MyFloats(float f0, f1, f2) {}
     void MyNumbers(int n0, n1, float f1, f2, bool other) {}
-### 4.2)  Variable Types
+Variables can only be declared and used inside of a single function's scope.
+
+### 4.2) Variable Types
 
 Variables in SnapScript are statically typed and thus MUST include a type in their declaration.  The type may be any one of the four defined in Section 1.1.
 
@@ -238,3 +265,60 @@ The right hand side of the variable assignment must evaluate to match the variab
     n0 = f; // illegal - int variable cannot hold that of float data type
     bool b = true; // expression evaluates to boolean result
     string s = ""; // expression is string literal
+
+### 4.3) Constant Fields
+
+Constants may be declared anywhere in script source outside of a function.  You may declare as many constants as you wish, but their identifiers and values can never be changed or deallocated.  Once the script runtime is initialized, constants remain stored in its variable tables until a new runtime is created after the script sources have been recompiled.
+
+Constants are declared either using single line syntax:
+
+    const int N = 10;
+Or using block syntax:
+
+    const {
+        int N = 10;
+        float Factor = 1.5;
+    }
+Constant declarations are located by the precompiler and then compiled all at once by the compiler before any functions.  The compiled bytecode for the constant initializers is passed to the script engine at runtime initialization and evaluated before any functions can be invoked.  Constant initializers can be placed anywhere in script sources and still be referenced by any function.
+
+    void MyFunc() {
+        int n = N; // this is valid since the constant field N has already been logged and compiled
+    }
+    const int N = 10;
+Functions can also be called by constant initializers.  This is particularly useful for obtaining data or running calculations from Java code when setting constant values:
+
+    const float MyAngle = asin(1/2); // asin is a linked Java function in ScriptMath
+Java functions are linked before constant initializers are compiled, so they can always be used legally in initializer code.
+
+Script functions can also be called by constant initializers:
+
+    const int N = MyIntFunc();
+
+    int MyIntFunc() {
+        return 2;
+    }
+A script function that references the constant field can NOT be called from its initializer.  This will compile but result in a runtime initialization error:
+
+    const int N = MyIntFunc();
+
+    int MyIntFunc() {
+       int n = N;
+       return n * 2;
+    }
+Output when `initRuntime` is called:
+
+    Error initializing runtime: failed to locate var_id=-214783609
+When the script engine tries to execute the initializer for constant 'N', it will try to execute the bytecode for function 'MyIntFunc' and find the circular variable reference to the constant it's trying to initialize.  The internal ID for the constant has thus not yet been stored, so the engine will throw a ScriptInvocationException with this error.
+
+### 4.4) Variable Naming Conventions
+
+The only recommended convention for function variables is that they start with a lower case letter.  Use of mixed case or underscores is entirely up to the programmer:
+
+    int myInt = 1; // fine
+    int my_int = 2;  // also fine
+    int MYint = 3;  // discouraged
+It is legal in SnapScript to start a variable with a number, but should be, by convention, discouraged.
+
+Constant fields should be named with CamelCase:
+
+    const float MyFloatConst = 2.1;
