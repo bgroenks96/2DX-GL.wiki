@@ -38,4 +38,4 @@ Then you can call the function with the invoke method:
 
 `prog.invoke(f, 1024)`
 
-The output should read `Your number is 1024`
+The output should read `Your number is '1024'`
