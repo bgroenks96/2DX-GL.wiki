@@ -16,7 +16,7 @@ B) Put the 2DX library JAR in a directory next to your JAR file when it is execu
 
 C) Package the 2DX JAR into your JAR.  This is NOT recommended.  It may cause problems when 2DX tries to load native libraries or other internal resources, as loading resources from a JAR within a JAR typically doesn't work.
 
-Other libraries:  Snapdragon2D uses third party libraries to power many of its functions.  You may include these dependencies using the same options listed above.  The by-default currently supported versions of these libraries are in the project's /lib folder.  /lib/bundles contains pre-assembled dependency bundles of the third party libraries for convenience.  You may choose to include each library individually at your discretion, or you may include the all-in-one dependency bundle alongside the 2DX JAR.  You may exclude 'jogl-all.jar' and 'gluejen.jar' if you are not using the JOGL rendering engine.
+Other libraries:  Snapdragon2D uses third party libraries to power many of its functions.  You may include these dependencies using the same options listed above.  The by-default currently supported versions of these libraries are in the project's /lib folder.  /lib/bundles contains pre-assembled dependency bundles of the third party libraries for convenience.  You may choose to include each library individually at your discretion, or you may include the all-in-one dependency bundle alongside the 2DX JAR.  You may exclude 'jogl-all.jar' and 'gluegen.jar' if you are not using the JOGL rendering engine.
 
 **Other IDE Users**
 
