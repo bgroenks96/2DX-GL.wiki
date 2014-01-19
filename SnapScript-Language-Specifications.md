@@ -8,7 +8,7 @@ _int_ - 32-bit signed integer value; corresponds directly to Java's int data typ
 _float_ - 32 or 64-bit signed floating point value; see section 1.2 for further specifications.
 
 _bool_ - boolean data type, value must evaluate to true or false; corresponds directly to Java's boolean 
-data type.  According to the Java specification, a boolean type "represents one bit of information, but its "size" isn't something that's precisely defined."
+data type.  According to the Java specification, a boolean type "represents one bit of information, but its "size" isn't something that's precisely defined."  The SnapScript engine, however, stores bool data internally as a single byte.
 
 _string_ - a string of 16-bit Unicode characters; corresponds directly to Java's String Object type.
 
