@@ -1,6 +1,6 @@
 2DX-GL and Snap2D are both Java libraries contained in a standard JAR file and can be easily linked to in your project for use.
 
-First download a release or development build of 2DX-GL/Snap2D.  Release builds are available for 2DX-GL alone or 2DX/Snap2D.  Development builds all include both 2DX-GL and Snapdragon2D.
+First download a release or development build of 2DX-GL/Snap2D.  Release builds are available for 2DX-GL alone or 2DX/Snap2D.  Development builds all include both 2DX-GL and Snap2D.
 
 **Instructions for Eclipse Users**
 
