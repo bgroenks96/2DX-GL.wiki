@@ -1,11 +1,11 @@
 _The full source for this tutorial can be found in the project source repository:_ 
 _demos/com/snap2d/demo/render/_
 
-Snapdragon2D aims to facilitate game development by making dedicated rendering of graphics/sprites/etc easy and quick to implement.  Before we start writing code, let's get a brief overview of the APIs we will be using in this demo:
+Snap2D aims to facilitate game development by making dedicated rendering of graphics/sprites/etc easy and quick to implement.  Before we start writing code, let's get a brief overview of the APIs we will be using in this demo:
 
 **com.snap2d.gl package important components**
 * The Display class is our first step.  It allows us to create the window that contains everything we render.  It also gives us access to the rendering handle.
-* The RenderControl class is our rendering handle.  We obtain it through Display's `getRenderControl(int)` method.  It's the largest and most important component of the Snapdragon2D graphics library.  It handles the game thread which executes the game loop (update logic and rendering).
+* The RenderControl class is our rendering handle.  We obtain it through Display's `getRenderControl(int)` method.  It's the largest and most important component of the Snap2D graphics library.  It handles the game thread which executes the game loop (update logic and rendering).
 * The Renderable interface is the model for objects that want to be rendered on screen.  Objects of type Renderable are registered with RenderControl in order to be rendered on screen and called for logic updates.  _Note: Renderable objects typically are both rendered and updated, but there is no reason why you can't ignore one or the other if the situation calls for such design._
 
 So where do we start?  We'll make a class called DrawStuff with a main method to run the program:
@@ -64,4 +64,4 @@ And the final product should look like:
 
 You can use the same Graphics2D object to draw images loaded via the `ImageLoader` class (or any other method of loading Images).  Consult the JavaSE [documentation](http://docs.oracle.com/javase/6/docs/api/) for more information on using Graphics2D (java.awt package).
 
-This concludes the basic rendering tutorial.  You should now be able set-up the core components of Snapdragon2D Graphics to render objects on screen.  We will use these same components a lot more in later tutorials.
+This concludes the basic rendering tutorial.  You should now be able set-up the core components of Snap2D Graphics to render objects on screen.  We will use these same components a lot more in later tutorials.
