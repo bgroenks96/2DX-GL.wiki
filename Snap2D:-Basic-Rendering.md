@@ -54,9 +54,9 @@ We won't worry about the `update` and `onResize` methods right now.  Instead let
 
 The interpolation parameter is also supplied by the rendering engine.  This is a fraction determined by how much time has passed since the last render.  You can interpolate the new position using this fraction and help prevent skipping in an object's movement.  However, since we are only drawing static graphics right now, we can ignore this parameter.
 
-Now let's add one of the advanced geometries from the `bg.x2d.geo` package (2DX-GL):
+Now let's add one of the geometries provided from the `bg.x2d.geo` package (2DX-GL):
 
-		Hexagon2D hex = new Hexagon2D(300, 100, 100, Color.BLUE, true);
+		Shape2D hex = new UniformPolygon2D(6,300, 100, 100, Color.BLUE, true);
 		hex.draw(g);
 
 And the final product should look like:
